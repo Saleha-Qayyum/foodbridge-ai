@@ -28,3 +28,14 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## FoodBridge AI architecture
+
+- **Stack.** TanStack Start + TypeScript + TanStack Router + Tailwind v4. No react-router-dom, no src/pages: route-level screens are the files in `src/routes/` (the "pages" layer). Why: the platform's web stack is fixed.
+- **Backend is external.** The backend is a separate FastAPI app (SQLite, SQLAlchemy, Gemini extraction, deterministic NGO matching). Never add Lovable Cloud, Supabase, Firebase, server functions or any other backend/data store to stand in for it. Why: frontend and backend must stay independent.
+- **API access.** All HTTP goes through `apiClient` in `src/services/api.ts`, whose base URL comes only from `VITE_API_BASE_URL` (`.env.example` holds placeholders only). Add one function per endpoint in `src/services/<domain>.ts`, and only for endpoints the backend contract actually defines; never invent endpoints.
+- **Demo data.** Fictional records live only in `src/data/`, carry `isDemo: true`, and every screen rendering them shows `DemoBadge`. Never present a mock operation as a real backend or Gemini result.
+- **Folders.** `components/ui` (shadcn primitives), `components/common` (app building blocks), `components/navigation`, `components/dashboard`, `layouts/` (PublicLayout, DashboardLayout), `context/` (React Context providers), `hooks/`, `services/`, `utils/`, `data/`, `assets/`, `config/`.
+- **Roles and navigation.** `src/config/roles.ts` is the single source of truth for the four roles and their nav. Each role has a layout route `src/routes/<role>.tsx` rendering `DashboardLayout`; each nav item needs a matching `src/routes/<role>.<section>.tsx`.
+- **Roles are not auth.** The role comes from the URL and the role switcher is demo navigation; never describe it as authorisation.
+- **Styling.** Colours, fonts and shadows are semantic tokens in `src/styles.css` (light and `.dark`); components use tokens, never hard-coded colours. Theme state lives in `ThemeContext`.

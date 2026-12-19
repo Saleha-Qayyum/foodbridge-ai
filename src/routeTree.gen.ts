@@ -10,33 +10,299 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as BuyerRouteImport } from './routes/buyer'
+import { Route as DesignSystemRouteImport } from './routes/design-system'
+import { Route as NgoRouteImport } from './routes/ngo'
+import { Route as RestaurantRouteImport } from './routes/restaurant'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminActivityRouteImport } from './routes/admin.activity'
+import { Route as AdminDonationsRouteImport } from './routes/admin.donations'
+import { Route as AdminRequestsRouteImport } from './routes/admin.requests'
+import { Route as BuyerIndexRouteImport } from './routes/buyer.index'
+import { Route as BuyerOffersRouteImport } from './routes/buyer.offers'
+import { Route as BuyerOrdersRouteImport } from './routes/buyer.orders'
+import { Route as BuyerProfileRouteImport } from './routes/buyer.profile'
+import { Route as NgoIndexRouteImport } from './routes/ngo.index'
+import { Route as NgoDonationsRouteImport } from './routes/ngo.donations'
+import { Route as NgoProfileRouteImport } from './routes/ngo.profile'
+import { Route as NgoRequestsRouteImport } from './routes/ngo.requests'
+import { Route as RestaurantIndexRouteImport } from './routes/restaurant.index'
+import { Route as RestaurantCreateDonationRouteImport } from './routes/restaurant.create-donation'
+import { Route as RestaurantDonationsRouteImport } from './routes/restaurant.donations'
+import { Route as RestaurantOffersRouteImport } from './routes/restaurant.offers'
+import { Route as RestaurantRequestsRouteImport } from './routes/restaurant.requests'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BuyerRoute = BuyerRouteImport.update({
+  id: '/buyer',
+  path: '/buyer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DesignSystemRoute = DesignSystemRouteImport.update({
+  id: '/design-system',
+  path: '/design-system',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NgoRoute = NgoRouteImport.update({
+  id: '/ngo',
+  path: '/ngo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RestaurantRoute = RestaurantRouteImport.update({
+  id: '/restaurant',
+  path: '/restaurant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminActivityRoute = AdminActivityRouteImport.update({
+  id: '/activity',
+  path: '/activity',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminDonationsRoute = AdminDonationsRouteImport.update({
+  id: '/donations',
+  path: '/donations',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminRequestsRoute = AdminRequestsRouteImport.update({
+  id: '/requests',
+  path: '/requests',
+  getParentRoute: () => AdminRoute,
+} as any)
+const BuyerIndexRoute = BuyerIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => BuyerRoute,
+} as any)
+const BuyerOffersRoute = BuyerOffersRouteImport.update({
+  id: '/offers',
+  path: '/offers',
+  getParentRoute: () => BuyerRoute,
+} as any)
+const BuyerOrdersRoute = BuyerOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => BuyerRoute,
+} as any)
+const BuyerProfileRoute = BuyerProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => BuyerRoute,
+} as any)
+const NgoIndexRoute = NgoIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => NgoRoute,
+} as any)
+const NgoDonationsRoute = NgoDonationsRouteImport.update({
+  id: '/donations',
+  path: '/donations',
+  getParentRoute: () => NgoRoute,
+} as any)
+const NgoProfileRoute = NgoProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => NgoRoute,
+} as any)
+const NgoRequestsRoute = NgoRequestsRouteImport.update({
+  id: '/requests',
+  path: '/requests',
+  getParentRoute: () => NgoRoute,
+} as any)
+const RestaurantIndexRoute = RestaurantIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => RestaurantRoute,
+} as any)
+const RestaurantCreateDonationRoute =
+  RestaurantCreateDonationRouteImport.update({
+    id: '/create-donation',
+    path: '/create-donation',
+    getParentRoute: () => RestaurantRoute,
+  } as any)
+const RestaurantDonationsRoute = RestaurantDonationsRouteImport.update({
+  id: '/donations',
+  path: '/donations',
+  getParentRoute: () => RestaurantRoute,
+} as any)
+const RestaurantOffersRoute = RestaurantOffersRouteImport.update({
+  id: '/offers',
+  path: '/offers',
+  getParentRoute: () => RestaurantRoute,
+} as any)
+const RestaurantRequestsRoute = RestaurantRequestsRouteImport.update({
+  id: '/requests',
+  path: '/requests',
+  getParentRoute: () => RestaurantRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/buyer': typeof BuyerRouteWithChildren
+  '/design-system': typeof DesignSystemRoute
+  '/ngo': typeof NgoRouteWithChildren
+  '/restaurant': typeof RestaurantRouteWithChildren
+  '/admin/activity': typeof AdminActivityRoute
+  '/admin/donations': typeof AdminDonationsRoute
+  '/admin/requests': typeof AdminRequestsRoute
+  '/buyer/offers': typeof BuyerOffersRoute
+  '/buyer/orders': typeof BuyerOrdersRoute
+  '/buyer/profile': typeof BuyerProfileRoute
+  '/ngo/donations': typeof NgoDonationsRoute
+  '/ngo/profile': typeof NgoProfileRoute
+  '/ngo/requests': typeof NgoRequestsRoute
+  '/restaurant/create-donation': typeof RestaurantCreateDonationRoute
+  '/restaurant/donations': typeof RestaurantDonationsRoute
+  '/restaurant/offers': typeof RestaurantOffersRoute
+  '/restaurant/requests': typeof RestaurantRequestsRoute
+  '/admin/': typeof AdminIndexRoute
+  '/buyer/': typeof BuyerIndexRoute
+  '/ngo/': typeof NgoIndexRoute
+  '/restaurant/': typeof RestaurantIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/design-system': typeof DesignSystemRoute
+  '/admin/activity': typeof AdminActivityRoute
+  '/admin/donations': typeof AdminDonationsRoute
+  '/admin/requests': typeof AdminRequestsRoute
+  '/buyer/offers': typeof BuyerOffersRoute
+  '/buyer/orders': typeof BuyerOrdersRoute
+  '/buyer/profile': typeof BuyerProfileRoute
+  '/ngo/donations': typeof NgoDonationsRoute
+  '/ngo/profile': typeof NgoProfileRoute
+  '/ngo/requests': typeof NgoRequestsRoute
+  '/restaurant/create-donation': typeof RestaurantCreateDonationRoute
+  '/restaurant/donations': typeof RestaurantDonationsRoute
+  '/restaurant/offers': typeof RestaurantOffersRoute
+  '/restaurant/requests': typeof RestaurantRequestsRoute
+  '/admin': typeof AdminIndexRoute
+  '/buyer': typeof BuyerIndexRoute
+  '/ngo': typeof NgoIndexRoute
+  '/restaurant': typeof RestaurantIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/buyer': typeof BuyerRouteWithChildren
+  '/design-system': typeof DesignSystemRoute
+  '/ngo': typeof NgoRouteWithChildren
+  '/restaurant': typeof RestaurantRouteWithChildren
+  '/admin/activity': typeof AdminActivityRoute
+  '/admin/donations': typeof AdminDonationsRoute
+  '/admin/requests': typeof AdminRequestsRoute
+  '/buyer/offers': typeof BuyerOffersRoute
+  '/buyer/orders': typeof BuyerOrdersRoute
+  '/buyer/profile': typeof BuyerProfileRoute
+  '/ngo/donations': typeof NgoDonationsRoute
+  '/ngo/profile': typeof NgoProfileRoute
+  '/ngo/requests': typeof NgoRequestsRoute
+  '/restaurant/create-donation': typeof RestaurantCreateDonationRoute
+  '/restaurant/donations': typeof RestaurantDonationsRoute
+  '/restaurant/offers': typeof RestaurantOffersRoute
+  '/restaurant/requests': typeof RestaurantRequestsRoute
+  '/admin/': typeof AdminIndexRoute
+  '/buyer/': typeof BuyerIndexRoute
+  '/ngo/': typeof NgoIndexRoute
+  '/restaurant/': typeof RestaurantIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/buyer'
+    | '/design-system'
+    | '/ngo'
+    | '/restaurant'
+    | '/admin/activity'
+    | '/admin/donations'
+    | '/admin/requests'
+    | '/buyer/offers'
+    | '/buyer/orders'
+    | '/buyer/profile'
+    | '/ngo/donations'
+    | '/ngo/profile'
+    | '/ngo/requests'
+    | '/restaurant/create-donation'
+    | '/restaurant/donations'
+    | '/restaurant/offers'
+    | '/restaurant/requests'
+    | '/admin/'
+    | '/buyer/'
+    | '/ngo/'
+    | '/restaurant/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/design-system'
+    | '/admin/activity'
+    | '/admin/donations'
+    | '/admin/requests'
+    | '/buyer/offers'
+    | '/buyer/orders'
+    | '/buyer/profile'
+    | '/ngo/donations'
+    | '/ngo/profile'
+    | '/ngo/requests'
+    | '/restaurant/create-donation'
+    | '/restaurant/donations'
+    | '/restaurant/offers'
+    | '/restaurant/requests'
+    | '/admin'
+    | '/buyer'
+    | '/ngo'
+    | '/restaurant'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/buyer'
+    | '/design-system'
+    | '/ngo'
+    | '/restaurant'
+    | '/admin/activity'
+    | '/admin/donations'
+    | '/admin/requests'
+    | '/buyer/offers'
+    | '/buyer/orders'
+    | '/buyer/profile'
+    | '/ngo/donations'
+    | '/ngo/profile'
+    | '/ngo/requests'
+    | '/restaurant/create-donation'
+    | '/restaurant/donations'
+    | '/restaurant/offers'
+    | '/restaurant/requests'
+    | '/admin/'
+    | '/buyer/'
+    | '/ngo/'
+    | '/restaurant/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRouteWithChildren
+  BuyerRoute: typeof BuyerRouteWithChildren
+  DesignSystemRoute: typeof DesignSystemRoute
+  NgoRoute: typeof NgoRouteWithChildren
+  RestaurantRoute: typeof RestaurantRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +314,238 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/buyer': {
+      id: '/buyer'
+      path: '/buyer'
+      fullPath: '/buyer'
+      preLoaderRoute: typeof BuyerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/design-system': {
+      id: '/design-system'
+      path: '/design-system'
+      fullPath: '/design-system'
+      preLoaderRoute: typeof DesignSystemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ngo': {
+      id: '/ngo'
+      path: '/ngo'
+      fullPath: '/ngo'
+      preLoaderRoute: typeof NgoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/restaurant': {
+      id: '/restaurant'
+      path: '/restaurant'
+      fullPath: '/restaurant'
+      preLoaderRoute: typeof RestaurantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/activity': {
+      id: '/admin/activity'
+      path: '/activity'
+      fullPath: '/admin/activity'
+      preLoaderRoute: typeof AdminActivityRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/donations': {
+      id: '/admin/donations'
+      path: '/donations'
+      fullPath: '/admin/donations'
+      preLoaderRoute: typeof AdminDonationsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/requests': {
+      id: '/admin/requests'
+      path: '/requests'
+      fullPath: '/admin/requests'
+      preLoaderRoute: typeof AdminRequestsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/buyer/': {
+      id: '/buyer/'
+      path: '/'
+      fullPath: '/buyer/'
+      preLoaderRoute: typeof BuyerIndexRouteImport
+      parentRoute: typeof BuyerRoute
+    }
+    '/buyer/offers': {
+      id: '/buyer/offers'
+      path: '/offers'
+      fullPath: '/buyer/offers'
+      preLoaderRoute: typeof BuyerOffersRouteImport
+      parentRoute: typeof BuyerRoute
+    }
+    '/buyer/orders': {
+      id: '/buyer/orders'
+      path: '/orders'
+      fullPath: '/buyer/orders'
+      preLoaderRoute: typeof BuyerOrdersRouteImport
+      parentRoute: typeof BuyerRoute
+    }
+    '/buyer/profile': {
+      id: '/buyer/profile'
+      path: '/profile'
+      fullPath: '/buyer/profile'
+      preLoaderRoute: typeof BuyerProfileRouteImport
+      parentRoute: typeof BuyerRoute
+    }
+    '/ngo/': {
+      id: '/ngo/'
+      path: '/'
+      fullPath: '/ngo/'
+      preLoaderRoute: typeof NgoIndexRouteImport
+      parentRoute: typeof NgoRoute
+    }
+    '/ngo/donations': {
+      id: '/ngo/donations'
+      path: '/donations'
+      fullPath: '/ngo/donations'
+      preLoaderRoute: typeof NgoDonationsRouteImport
+      parentRoute: typeof NgoRoute
+    }
+    '/ngo/profile': {
+      id: '/ngo/profile'
+      path: '/profile'
+      fullPath: '/ngo/profile'
+      preLoaderRoute: typeof NgoProfileRouteImport
+      parentRoute: typeof NgoRoute
+    }
+    '/ngo/requests': {
+      id: '/ngo/requests'
+      path: '/requests'
+      fullPath: '/ngo/requests'
+      preLoaderRoute: typeof NgoRequestsRouteImport
+      parentRoute: typeof NgoRoute
+    }
+    '/restaurant/': {
+      id: '/restaurant/'
+      path: '/'
+      fullPath: '/restaurant/'
+      preLoaderRoute: typeof RestaurantIndexRouteImport
+      parentRoute: typeof RestaurantRoute
+    }
+    '/restaurant/create-donation': {
+      id: '/restaurant/create-donation'
+      path: '/create-donation'
+      fullPath: '/restaurant/create-donation'
+      preLoaderRoute: typeof RestaurantCreateDonationRouteImport
+      parentRoute: typeof RestaurantRoute
+    }
+    '/restaurant/donations': {
+      id: '/restaurant/donations'
+      path: '/donations'
+      fullPath: '/restaurant/donations'
+      preLoaderRoute: typeof RestaurantDonationsRouteImport
+      parentRoute: typeof RestaurantRoute
+    }
+    '/restaurant/offers': {
+      id: '/restaurant/offers'
+      path: '/offers'
+      fullPath: '/restaurant/offers'
+      preLoaderRoute: typeof RestaurantOffersRouteImport
+      parentRoute: typeof RestaurantRoute
+    }
+    '/restaurant/requests': {
+      id: '/restaurant/requests'
+      path: '/requests'
+      fullPath: '/restaurant/requests'
+      preLoaderRoute: typeof RestaurantRequestsRouteImport
+      parentRoute: typeof RestaurantRoute
+    }
   }
 }
 
+interface AdminRouteChildren {
+  AdminActivityRoute: typeof AdminActivityRoute
+  AdminDonationsRoute: typeof AdminDonationsRoute
+  AdminRequestsRoute: typeof AdminRequestsRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminActivityRoute: AdminActivityRoute,
+  AdminDonationsRoute: AdminDonationsRoute,
+  AdminRequestsRoute: AdminRequestsRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
+interface BuyerRouteChildren {
+  BuyerOffersRoute: typeof BuyerOffersRoute
+  BuyerOrdersRoute: typeof BuyerOrdersRoute
+  BuyerProfileRoute: typeof BuyerProfileRoute
+  BuyerIndexRoute: typeof BuyerIndexRoute
+}
+
+const BuyerRouteChildren: BuyerRouteChildren = {
+  BuyerOffersRoute: BuyerOffersRoute,
+  BuyerOrdersRoute: BuyerOrdersRoute,
+  BuyerProfileRoute: BuyerProfileRoute,
+  BuyerIndexRoute: BuyerIndexRoute,
+}
+
+const BuyerRouteWithChildren = BuyerRoute._addFileChildren(BuyerRouteChildren)
+
+interface NgoRouteChildren {
+  NgoDonationsRoute: typeof NgoDonationsRoute
+  NgoProfileRoute: typeof NgoProfileRoute
+  NgoRequestsRoute: typeof NgoRequestsRoute
+  NgoIndexRoute: typeof NgoIndexRoute
+}
+
+const NgoRouteChildren: NgoRouteChildren = {
+  NgoDonationsRoute: NgoDonationsRoute,
+  NgoProfileRoute: NgoProfileRoute,
+  NgoRequestsRoute: NgoRequestsRoute,
+  NgoIndexRoute: NgoIndexRoute,
+}
+
+const NgoRouteWithChildren = NgoRoute._addFileChildren(NgoRouteChildren)
+
+interface RestaurantRouteChildren {
+  RestaurantCreateDonationRoute: typeof RestaurantCreateDonationRoute
+  RestaurantDonationsRoute: typeof RestaurantDonationsRoute
+  RestaurantOffersRoute: typeof RestaurantOffersRoute
+  RestaurantRequestsRoute: typeof RestaurantRequestsRoute
+  RestaurantIndexRoute: typeof RestaurantIndexRoute
+}
+
+const RestaurantRouteChildren: RestaurantRouteChildren = {
+  RestaurantCreateDonationRoute: RestaurantCreateDonationRoute,
+  RestaurantDonationsRoute: RestaurantDonationsRoute,
+  RestaurantOffersRoute: RestaurantOffersRoute,
+  RestaurantRequestsRoute: RestaurantRequestsRoute,
+  RestaurantIndexRoute: RestaurantIndexRoute,
+}
+
+const RestaurantRouteWithChildren = RestaurantRoute._addFileChildren(
+  RestaurantRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRouteWithChildren,
+  BuyerRoute: BuyerRouteWithChildren,
+  DesignSystemRoute: DesignSystemRoute,
+  NgoRoute: NgoRouteWithChildren,
+  RestaurantRoute: RestaurantRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

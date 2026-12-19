@@ -1,29 +1,39 @@
-# Welcome to your Lovable project
+# FoodBridge AI — frontend
 
-This project was built with [Lovable](https://lovable.dev).
+Frontend for FoodBridge AI, an AI-assisted surplus-food coordination platform connecting restaurants with NGOs. The backend is a separate FastAPI application; this project never replaces it.
 
-## Build with Lovable
+## Stack
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+React 19, TypeScript, Vite, TanStack Start + TanStack Router, Tailwind CSS v4, Axios, React Context, Lucide icons.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## Setup
 
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+```
+bun install
+cp .env.example .env.local   # then set VITE_API_BASE_URL to your FastAPI backend
+bun run dev
 ```
 
-## Built with
+Without `VITE_API_BASE_URL` the app runs on fictional demo data, labelled as such.
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+## Structure (src/)
+
+| Folder | Purpose |
+| --- | --- |
+| `routes/` | Route-level screens (the "pages" layer) and role layout routes |
+| `layouts/` | `PublicLayout`, role-based `DashboardLayout` |
+| `components/ui` | Base primitives (button, card, dialog, input…) |
+| `components/common` | App building blocks: badges, stat card, form field, modal, loading/empty/error states |
+| `components/navigation` | Site header/footer, role sidebar, mobile tab bar, demo role switcher |
+| `components/dashboard` | Shared dashboard screens |
+| `context/` | Theme and role context |
+| `hooks/` | `useTheme`, `useRole`, `useDisclosure` |
+| `services/` | Axios instance (`api.ts`); one file per backend domain as contracts are agreed |
+| `utils/` | Formatters and helpers |
+| `data/` | Fictional demo data only |
+| `config/` | Roles and navigation |
+| `assets/` | Images and static assets |
+
+## Routes
+
+`/`, `/design-system`, and one area per role: `/restaurant`, `/ngo`, `/buyer` (P1), `/admin`.
