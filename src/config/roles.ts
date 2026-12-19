@@ -186,7 +186,7 @@ export const ROLES: Record<RoleId, RoleConfig> = {
   },
   admin: {
     id: "admin",
-    label: "Admin / Demo Operator",
+    label: "Admin",
     tagline: "Platform oversight",
     description: "Monitor donations, requests and activity across the platform.",
     icon: ShieldCheck,

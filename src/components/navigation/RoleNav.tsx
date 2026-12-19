@@ -20,11 +20,6 @@ export function SidebarNav({ role }: { role: RoleConfig }) {
         >
           <item.icon className="size-5 shrink-0" aria-hidden="true" />
           <span className="min-w-0 flex-1 truncate">{item.label}</span>
-          {item.priority === "P1" && role.priority === "P0" ? (
-            <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold text-muted-foreground">
-              P1
-            </span>
-          ) : null}
         </Link>
       ))}
     </nav>

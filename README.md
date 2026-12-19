@@ -36,4 +36,4 @@ Without `VITE_API_BASE_URL` the app runs on fictional demo data, labelled as suc
 
 ## Routes
 
-`/`, `/design-system`, and one area per role: `/restaurant`, `/ngo`, `/buyer` (P1), `/admin`.
+`/`, and one area per role: `/restaurant`, `/ngo`, `/buyer` (P1), `/admin`.

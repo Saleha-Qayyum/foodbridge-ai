@@ -12,8 +12,9 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as BuyerRouteImport } from './routes/buyer'
-import { Route as DesignSystemRouteImport } from './routes/design-system'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as NgoRouteImport } from './routes/ngo'
+import { Route as RegisterRouteImport } from './routes/register'
 import { Route as RestaurantRouteImport } from './routes/restaurant'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminActivityRouteImport } from './routes/admin.activity'
@@ -48,14 +49,19 @@ const BuyerRoute = BuyerRouteImport.update({
   path: '/buyer',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DesignSystemRoute = DesignSystemRouteImport.update({
-  id: '/design-system',
-  path: '/design-system',
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NgoRoute = NgoRouteImport.update({
   id: '/ngo',
   path: '/ngo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RestaurantRoute = RestaurantRouteImport.update({
@@ -154,8 +160,9 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/buyer': typeof BuyerRouteWithChildren
-  '/design-system': typeof DesignSystemRoute
+  '/login': typeof LoginRoute
   '/ngo': typeof NgoRouteWithChildren
+  '/register': typeof RegisterRoute
   '/restaurant': typeof RestaurantRouteWithChildren
   '/admin/activity': typeof AdminActivityRoute
   '/admin/donations': typeof AdminDonationsRoute
@@ -177,7 +184,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/design-system': typeof DesignSystemRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
   '/admin/activity': typeof AdminActivityRoute
   '/admin/donations': typeof AdminDonationsRoute
   '/admin/requests': typeof AdminRequestsRoute
@@ -201,8 +209,9 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/buyer': typeof BuyerRouteWithChildren
-  '/design-system': typeof DesignSystemRoute
+  '/login': typeof LoginRoute
   '/ngo': typeof NgoRouteWithChildren
+  '/register': typeof RegisterRoute
   '/restaurant': typeof RestaurantRouteWithChildren
   '/admin/activity': typeof AdminActivityRoute
   '/admin/donations': typeof AdminDonationsRoute
@@ -228,8 +237,9 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/buyer'
-    | '/design-system'
+    | '/login'
     | '/ngo'
+    | '/register'
     | '/restaurant'
     | '/admin/activity'
     | '/admin/donations'
@@ -251,7 +261,8 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/design-system'
+    | '/login'
+    | '/register'
     | '/admin/activity'
     | '/admin/donations'
     | '/admin/requests'
@@ -274,8 +285,9 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/buyer'
-    | '/design-system'
+    | '/login'
     | '/ngo'
+    | '/register'
     | '/restaurant'
     | '/admin/activity'
     | '/admin/donations'
@@ -300,8 +312,9 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
   BuyerRoute: typeof BuyerRouteWithChildren
-  DesignSystemRoute: typeof DesignSystemRoute
+  LoginRoute: typeof LoginRoute
   NgoRoute: typeof NgoRouteWithChildren
+  RegisterRoute: typeof RegisterRoute
   RestaurantRoute: typeof RestaurantRouteWithChildren
 }
 
@@ -328,11 +341,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BuyerRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/design-system': {
-      id: '/design-system'
-      path: '/design-system'
-      fullPath: '/design-system'
-      preLoaderRoute: typeof DesignSystemRouteImport
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ngo': {
@@ -340,6 +353,13 @@ declare module '@tanstack/react-router' {
       path: '/ngo'
       fullPath: '/ngo'
       preLoaderRoute: typeof NgoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/restaurant': {
@@ -543,8 +563,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
   BuyerRoute: BuyerRouteWithChildren,
-  DesignSystemRoute: DesignSystemRoute,
+  LoginRoute: LoginRoute,
   NgoRoute: NgoRouteWithChildren,
+  RegisterRoute: RegisterRoute,
   RestaurantRoute: RestaurantRouteWithChildren,
 }
 export const routeTree = rootRouteImport

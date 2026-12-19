@@ -10,8 +10,7 @@ export function SiteFooter() {
         <div className="max-w-md">
           <Logo />
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            Coordinating surplus food between restaurants and NGOs. This preview shows fictional
-            demo data only.
+            Coordinating surplus food between restaurants and NGOs.
           </p>
         </div>
         <nav
@@ -23,9 +22,6 @@ export function SiteFooter() {
               {role.label}
             </Link>
           ))}
-          <Link to="/design-system" className="hover:text-foreground">
-            Design system
-          </Link>
         </nav>
       </div>
     </footer>

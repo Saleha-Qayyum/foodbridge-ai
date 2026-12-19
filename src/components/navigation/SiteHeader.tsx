@@ -1,11 +1,15 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 
 import { Logo } from "@/components/common/Logo";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
 import { Button } from "@/components/ui/button";
+import { ROLES } from "@/config/roles";
+import { useFoodBridge } from "@/context/FoodBridgeContext";
 
-/** Header for public pages (landing, design system). */
+/** Header for public pages. */
 export function SiteHeader() {
+  const { session, logoutSession } = useFoodBridge();
+  const navigate = useNavigate();
   return (
     <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-3 px-4 md:px-8">
@@ -26,20 +30,39 @@ export function SiteHeader() {
             Roles
           </Link>
           <Link
-            to="/design-system"
+            to="/ngo/donations"
             className="text-muted-foreground transition-colors hover:text-foreground"
-            activeProps={{ className: "text-primary" }}
           >
-            Design system
+            Donations
           </Link>
         </nav>
         <div className="flex items-center gap-1 sm:gap-2">
           <ThemeToggle />
-          <Button asChild>
-            <Link to="/" hash="roles">
-              Open demo
-            </Link>
-          </Button>
+          {session ? (
+            <>
+              <Button asChild variant="ghost" className="hidden sm:inline-flex">
+                <Link to={ROLES[session.role].basePath}>My Dashboard</Link>
+              </Button>
+              <Button
+                variant="outline"
+                onClick={() => {
+                  logoutSession();
+                  navigate({ to: "/login" });
+                }}
+              >
+                Log out
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button asChild variant="ghost" className="hidden sm:inline-flex">
+                <Link to="/login">Log in</Link>
+              </Button>
+              <Button asChild>
+                <Link to="/register">Register</Link>
+              </Button>
+            </>
+          )}
         </div>
       </div>
     </header>
