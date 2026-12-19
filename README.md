@@ -2,6 +2,8 @@
 
 Frontend for FoodBridge AI, an AI-assisted surplus-food coordination platform connecting restaurants with NGOs. The backend is a separate FastAPI application; this project never replaces it.
 
+LIVE AT: https://foodbridge-ai-weld.vercel.app/
+
 ## Stack
 
 React 19, TypeScript, Vite, TanStack Start + TanStack Router, Tailwind CSS v4, Axios, React Context, Lucide icons.
