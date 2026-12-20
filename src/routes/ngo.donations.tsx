@@ -205,7 +205,7 @@ function NgoDonationsPage() {
             <img
               src={getMealImage(selected.food_name, selected.food_category)}
               alt={selected.food_name}
-              className="aspect-[16/9] w-full rounded-xl border object-cover"
+              className="h-40 w-full rounded-xl border object-cover"
             />
             <p className="text-muted-foreground">{selected.description}</p>
             <dl className="grid grid-cols-2 gap-3 rounded-xl border bg-surface p-3 text-xs">
@@ -275,6 +275,11 @@ function NgoDonationsPage() {
                   />
                 )}
               </FormField>
+              {feedback?.tone === "err" ? (
+                <p className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive">
+                  {feedback.message}
+                </p>
+              ) : null}
               <div className="flex flex-wrap justify-end gap-2">
                 <Button variant="outline" onClick={() => setSelected(null)}>
                   Cancel
