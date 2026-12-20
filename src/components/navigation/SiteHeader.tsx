@@ -55,10 +55,10 @@ export function SiteHeader() {
             </>
           ) : (
             <>
-              <Button asChild variant="ghost" className="hidden sm:inline-flex">
+              <Button asChild variant="ghost" className="px-2.5 sm:px-4">
                 <Link to="/login">Log in</Link>
               </Button>
-              <Button asChild>
+              <Button asChild className="px-3 sm:px-4">
                 <Link to="/register">Register</Link>
               </Button>
             </>

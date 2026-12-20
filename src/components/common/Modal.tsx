@@ -27,7 +27,7 @@ export function Modal({
 }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="rounded-2xl sm:max-w-lg">
+      <DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="font-display text-xl">{title}</DialogTitle>
           {description ? <DialogDescription>{description}</DialogDescription> : null}
